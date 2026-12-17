@@ -1,0 +1,36 @@
+modules:
+  jira:issuePanel:
+    - key: bilingual-brief-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Bilingual Brief
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  macro:
+    - key: bilingual-brief-page-macro
+      resource: confluence-main
+      resolver:
+        function: resolver
+      render: native
+      title: Bilingual Brief
+      description: Turns a bilingual (EN/ZH) Confluence page into a clear brief —
+        summary, decisions, blockers, next actions.
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: confluence-main
+    path: src/frontend/confluence.jsx
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+app:
+  id: ari:cloud:ecosystem::app/2ebab4b9-89b5-4f12-a9a8-9bae3357c4c6
+  runtime:
+    name: nodejs24.x
